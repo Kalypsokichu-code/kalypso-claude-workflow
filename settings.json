@@ -53,10 +53,7 @@
     ]
   },
   "model": "opus",
-  "env": {
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80",
-    "MAX_THINKING_TOKENS": "10000"
-  },
+  "env": {},
   "plansDirectory": "./reports",
   "enableAllProjectMcpServers": true,
   "respectGitignore": true,
