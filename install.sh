@@ -65,7 +65,9 @@ copy_file() {
     echo "  + add     $rel"
   fi
 
-  [ "$DRY" != "1" ] && cp "$src" "$dst"
+  if [ "$DRY" != "1" ]; then
+    cp "$src" "$dst"
+  fi
 }
 
 # Files to install
