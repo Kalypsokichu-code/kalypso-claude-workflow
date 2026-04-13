@@ -1,0 +1,17 @@
+{
+  "_comment": "Opt-in settings. Copy any block below into your ~/.claude/settings.json (or let install.sh merge it) if you want these behaviours. They're NOT enabled by default because they're personal preferences, not universal best practice.",
+
+  "env": {
+    "_comment_thinking": "More extended-thinking headroom on hard tasks. Raises latency and token spend. Lower to 3000-5000 if you'd rather have faster turns.",
+    "MAX_THINKING_TOKENS": "10000",
+
+    "_comment_autocompact": "Compact context at 80% instead of the default 92%. Keeps the model sharper on long sessions at the cost of ~12% usable context.",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80"
+  },
+
+  "_comment_hooks": "Turn on audit log + macOS desktop notifications. Router.sh checks these env vars at runtime — no config change needed beyond exporting them in your shell rc:",
+  "_hooks_example": [
+    "export HOOK_LOG=1       # append one JSON line per event to ~/.claude/hooks/log.jsonl",
+    "export HOOK_NOTIFY=1    # osascript notification on Stop / Notification events"
+  ]
+}
