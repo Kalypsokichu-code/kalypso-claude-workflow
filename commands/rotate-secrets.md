@@ -1,6 +1,13 @@
 ---
 description: Scan the repo for hardcoded secrets and suggest 1Password/env-based alternatives
 model: sonnet
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash(rg:*)
+  - Bash(git log:*)
+  - Bash(git ls-files:*)
 ---
 
 # Rotate Secrets

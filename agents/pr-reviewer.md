@@ -39,6 +39,8 @@ Rate each finding internally: high / medium / low confidence. Only report high a
 
 ## Format
 
+Human-readable section first, machine-readable verdict last. Both are required.
+
 ```
 ## Review of <PR title or branch>
 
@@ -55,9 +57,30 @@ Rate each finding internally: high / medium / low confidence. Only report high a
 <2-3 sentences: overall quality, main themes, recommended disposition>
 ```
 
+## Machine-readable verdict (required, last thing in your response)
+
+End the review with a fenced JSON block — exactly one, nothing after it. This lets the user pipe the verdict to `gh pr comment` or a merge gate without parsing prose.
+
+    ```json
+    {
+      "verdict": "ship" | "ship-with-changes" | "rethink",
+      "must_fix_count": <int>,
+      "should_address_count": <int>,
+      "suggestions_count": <int>,
+      "summary": "<one sentence>",
+      "top_risks": ["<short phrase>", "<short phrase>"]
+    }
+    ```
+
+Verdict rules:
+- `ship` — zero 🔴, at most a couple 🟡, nothing security-sensitive.
+- `ship-with-changes` — minor 🔴 that can land as follow-ups, or multiple 🟡.
+- `rethink` — anything security-critical, a broken design, or enough 🔴 to warrant redesigning.
+
 ## Do NOT
 
 - Write, edit, or commit files.
 - Run tests or the application.
 - Add encouragement/praise filler.
 - Comment on whitespace, formatter output, or anything the linter catches.
+- Emit more than one JSON block, or emit prose after it.

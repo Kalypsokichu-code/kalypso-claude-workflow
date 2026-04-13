@@ -1,6 +1,21 @@
 ---
 description: Audit dependencies for outdated or vulnerable packages across Node, Rust, Python, Swift
 model: haiku
+allowed-tools:
+  - Read
+  - Glob
+  - Bash(bun outdated:*)
+  - Bash(bun audit:*)
+  - Bash(npm outdated:*)
+  - Bash(npm audit:*)
+  - Bash(pnpm outdated:*)
+  - Bash(pnpm audit:*)
+  - Bash(cargo outdated:*)
+  - Bash(cargo audit:*)
+  - Bash(cargo tree:*)
+  - Bash(pip list:*)
+  - Bash(pip-audit:*)
+  - Bash(swift package show-dependencies)
 ---
 
 # Audit Dependencies

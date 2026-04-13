@@ -9,6 +9,7 @@
 # Idempotent: never overwrites existing files. Safe to re-run.
 
 set -euo pipefail
+# shellcheck disable=SC2016  # heredoc-like string literals are intentional
 
 FULL=0
 case "${1:-}" in
