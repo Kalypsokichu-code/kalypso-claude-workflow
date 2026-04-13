@@ -114,3 +114,41 @@ JSON
   run bash -c 'echo "{\"tool_input\":{\"command\":\"rm -rf ~\"}}" | "$HOME/.claude/hooks/router.sh" PreToolUse'
   [ "$status" -eq 2 ]
 }
+
+@test "router.sh blocks --no-verify" {
+  "$REPO/install.sh" --force >/dev/null
+  run bash -c 'echo "{\"tool_input\":{\"command\":\"git commit --no-verify -m x\"}}" | "$HOME/.claude/hooks/router.sh" PreToolUse'
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"--no-verify"* ]]
+}
+
+@test "router.sh blocks --no-gpg-sign" {
+  "$REPO/install.sh" --force >/dev/null
+  run bash -c 'echo "{\"tool_input\":{\"command\":\"git commit --no-gpg-sign -m x\"}}" | "$HOME/.claude/hooks/router.sh" PreToolUse'
+  [ "$status" -eq 2 ]
+}
+
+@test "router.sh blocks force-push to main" {
+  "$REPO/install.sh" --force >/dev/null
+  run bash -c 'echo "{\"tool_input\":{\"command\":\"git push --force origin main\"}}" | "$HOME/.claude/hooks/router.sh" PreToolUse'
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"shared branch"* ]]
+}
+
+@test "router.sh blocks force-push to master" {
+  "$REPO/install.sh" --force >/dev/null
+  run bash -c 'echo "{\"tool_input\":{\"command\":\"git push -f origin master\"}}" | "$HOME/.claude/hooks/router.sh" PreToolUse'
+  [ "$status" -eq 2 ]
+}
+
+@test "router.sh allows force-push to feature branch" {
+  "$REPO/install.sh" --force >/dev/null
+  run bash -c 'echo "{\"tool_input\":{\"command\":\"git push --force origin feat/my-branch\"}}" | "$HOME/.claude/hooks/router.sh" PreToolUse'
+  [ "$status" -eq 0 ]
+}
+
+@test "router.sh allows clean git commit" {
+  "$REPO/install.sh" --force >/dev/null
+  run bash -c 'echo "{\"tool_input\":{\"command\":\"git commit -m ok\"}}" | "$HOME/.claude/hooks/router.sh" PreToolUse'
+  [ "$status" -eq 0 ]
+}
