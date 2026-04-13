@@ -1,0 +1,4 @@
+.DS_Store
+.backup-*/
+hooks/log.jsonl
+settings.local.json
