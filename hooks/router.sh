@@ -47,13 +47,31 @@ jq_get() {
 case "$event" in
 
   PreToolUse)
-    # Defensive: catch `rm -rf` aimed at $HOME or / even if permissions
-    # slipped. Exit 2 with stderr message blocks the tool.
+    # Defensive guards — exit 2 + stderr blocks the tool even if permissions slip.
     cmd="$(jq_get '.tool_input.command')"
     case "$cmd" in
       *"rm -rf /"*|*"rm -rf \$HOME"*|*"rm -rf ~"*)
         printf 'blocked by router: rm -rf targeting home/root\n' >&2
         exit 2
+        ;;
+      *"--no-verify"*)
+        printf 'blocked by router: --no-verify bypasses hooks; fix the hook failure instead\n' >&2
+        exit 2
+        ;;
+      *"--no-gpg-sign"*)
+        printf 'blocked by router: --no-gpg-sign bypasses commit signing\n' >&2
+        exit 2
+        ;;
+    esac
+    # Block force-push to shared branches (main/master/develop/release/*).
+    case "$cmd" in
+      *"git push"*"--force"*|*"git push"*" -f "*|*"git push"*" -f")
+        case "$cmd" in
+          *" main"*|*" master"*|*" develop"*|*" release"*)
+            printf 'blocked by router: force-push to shared branch — rebase or open a PR\n' >&2
+            exit 2
+            ;;
+        esac
         ;;
     esac
     ;;

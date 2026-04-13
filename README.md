@@ -29,7 +29,7 @@ tinkering, not the shiny ones I tried for a week.
   │   hooks/router.sh ────────────────────────┐              │
   │       │                                   │              │
   │       │  case $event in                   │              │
-  │       │    PreToolUse)    rm -rf guard    │   HOOK_LOG=1 │
+  │       │    PreToolUse)    safety guards   │   HOOK_LOG=1 │
   │       │    Stop)          notify          │  ──────────► │
   │       │    SessionStart)  version check   │  log.jsonl   │
   │       │    *)             no-op (safe)    │              │
@@ -192,7 +192,8 @@ Ask (prompt once per session): npm install, bun install, docker,
 git push, git commit, and plain rm without -rf.
 
 Deny (hard-block even under skip-permissions): rm -rf, git push
---force, Read(**/.env*), Read(~/.ssh/**), Read(~/.aws/**), *.pem.
+--force, --no-verify, --no-gpg-sign, force-push to shared branches,
+Read(**/.env*), Read(~/.ssh/**), Read(~/.aws/**), *.pem.
 
 Show me a diff before you write the file, and preserve anything
 already in there.
@@ -244,7 +245,7 @@ behaviour lives in bash.
   PreToolUse ──┐
   PostToolUse ─┤
   Stop ────────┤    ┌────────────┐    case $1 in
-  Notification ┼───►│ router.sh  ├───►   PreToolUse) block rm -rf
+  Notification ┼───►│ router.sh  ├───►   PreToolUse) safety guards
   SessionStart ┤    └────────────┘       Stop)       notify
   … (all 11 events)                      *)          no-op (safe)
                                        esac
