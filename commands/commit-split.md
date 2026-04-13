@@ -1,6 +1,14 @@
 ---
 description: Split currently-staged changes into per-file commits with descriptive messages
 model: sonnet
+allowed-tools:
+  - Read
+  - Bash(git status:*)
+  - Bash(git diff:*)
+  - Bash(git log:*)
+  - Bash(git add:*)
+  - Bash(git reset:*)
+  - Bash(git commit:*)
 ---
 
 # Commit Split

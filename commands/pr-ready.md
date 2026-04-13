@@ -2,6 +2,27 @@
 description: Verify the branch is ready to open a PR — typecheck, tests, lint, diff summary, commit message suggestion
 argument-hint: "[base-branch]"
 model: sonnet
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash(git status)
+  - Bash(git diff:*)
+  - Bash(git log:*)
+  - Bash(bun run:*)
+  - Bash(bun test:*)
+  - Bash(npm run:*)
+  - Bash(npm test:*)
+  - Bash(pnpm run:*)
+  - Bash(pnpm test:*)
+  - Bash(cargo check:*)
+  - Bash(cargo test:*)
+  - Bash(cargo clippy:*)
+  - Bash(pytest:*)
+  - Bash(mypy:*)
+  - Bash(ruff check:*)
+  - Bash(swift build:*)
+  - Bash(swift test:*)
 ---
 
 # PR Ready

@@ -3,6 +3,13 @@ description: Onboarding summary for a codebase — what it is, how to run it, ke
 argument-hint: "[area-to-focus]"
 model: sonnet
 context: fork
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash(git log:*)
+  - Bash(git remote -v)
+  - Bash(ls:*)
 ---
 
 # Explain Repo
